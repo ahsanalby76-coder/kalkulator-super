@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Super 😈</title>
+
+<style>
+    body {
+        background: #0f172a;
+        color: white;
+        font-family: Arial;
+        text-align: center;
+    }
+
+    .calc {
+        margin-top: 100px;
+    }
+
+    input {
+        width: 80px;
+        height: 40px;
+        font-size: 20px;
+        text-align: center;
+        margin: 5px;
+    }
+
+    select {
+        height: 40px;
+        font-size: 18px;
+    }
+
+    button {
+        height: 45px;
+        padding: 10px;
+        font-size: 18px;
+        background: #22c55e;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 28px;
+        color: #38bdf8;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Kalkulator Super </h1>
+
+<div class="calc">
+    <input type="number" id="num1">
+
+    <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
+    </select>
+
+    <input type="number" id="num2">
+
+    <br><br>
+
+    <button onclick="hitung()">Hitung </button>
+
+    <div id="result">Hasil: ?</div>
+</div>
+
+<script>
+function hitung() {
+    let a = parseFloat(document.getElementById("num1").value);
+    let b = parseFloat(document.getElementById("num2").value);
+    let op = document.getElementById("operator").value;
+    let hasil;
+
+    if (op === "+") hasil = a + b;
+    else if (op === "-") hasil = a - b;
+    else if (op === "*") hasil = a * b;
+    else if (op === "/") {
+        
+        //  FITUR ILEGAL LU
+        if (a === 0 && b === 0) {
+            hasil = "SEGALANYA ";
+        } else if (b === 0) {
+            hasil = "ERROR  (gabisa bagi 0)";
+        } else {
+            hasil = a / b;
+        }
+    }
+
+    document.getElementById("result").innerText = "Hasil: " + hasil;
+}
+</script>
+
+</body>
+</html>
